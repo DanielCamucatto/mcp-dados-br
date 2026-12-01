@@ -1,0 +1,51 @@
+{
+  "name": "mcp-dados-br",
+  "version": "0.1.0",
+  "description": "MCP server for Brazilian public data: PTAX exchange rates, Selic, IPCA, CDI, CEP, CNPJ and holidays",
+  "type": "module",
+  "bin": {
+    "mcp-dados-br": "dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "dev": "tsx src/index.ts",
+    "start": "node dist/index.js",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "inspect": "npx @modelcontextprotocol/inspector node dist/index.js",
+    "prepare": "npm run build"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "claude",
+    "brasil",
+    "banco-central",
+    "ptax",
+    "selic",
+    "ipca",
+    "brasilapi"
+  ],
+  "author": "Daniel Camuçatto",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/DanielCamucatto/mcp-dados-br"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
