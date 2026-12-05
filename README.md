@@ -87,6 +87,15 @@ src/
 └── result.ts         # tool result helpers
 ```
 
+## Related reading (pt-BR)
+
+- [Meu agente propõe skills, eu leio o SKILL.md e aprovo](https://danielcamucatto.dev.br/artigos/claude-code-skills-agente-propoe-eu-aprovo/?utm_source=github&utm_medium=readme&utm_campaign=mcp-dados-br)
+- [Autonomia com sustentação: o papel da engenharia de harness](https://danielcamucatto.dev.br/artigos/autonomia-com-sustentacao-engenharia-de-harness/?utm_source=github&utm_medium=readme&utm_campaign=mcp-dados-br)
+
+## Author
+
+Built by [Daniel Camuçatto](https://danielcamucatto.dev.br/?utm_source=github&utm_medium=readme&utm_campaign=mcp-dados-br), who writes about software engineering and security with AI agents at [danielcamucatto.dev.br/artigos](https://danielcamucatto.dev.br/artigos/?utm_source=github&utm_medium=readme&utm_campaign=mcp-dados-br) (pt-BR).
+
 ## License
 
-MIT · Built by [Daniel Camuçatto](https://danielcamucatto.dev.br)
+MIT
