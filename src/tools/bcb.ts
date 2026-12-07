@@ -69,7 +69,12 @@ export function registerBcbTools(server: McpServer): void {
         moeda: moeda.describe("ISO currency code, e.g. USD, EUR, GBP"),
         data: isoDate.optional().describe("Date (YYYY-MM-DD). Defaults to today in Brasília."),
       },
-      annotations: { readOnlyHint: true, openWorldHint: true },
+      annotations: {
+        readOnlyHint: true,
+        destructiveHint: false,
+        idempotentHint: true,
+        openWorldHint: true,
+      },
     },
     safe(async ({ moeda, data }) => ok({ ...(await ptax(moeda, data)), fonte: "BCB PTAX" })),
   );
@@ -86,7 +91,12 @@ export function registerBcbTools(server: McpServer): void {
         para: moeda.describe("Target currency (ISO code, BRL allowed)"),
         data: isoDate.optional().describe("Rate date (YYYY-MM-DD). Defaults to today."),
       },
-      annotations: { readOnlyHint: true, openWorldHint: true },
+      annotations: {
+        readOnlyHint: true,
+        destructiveHint: false,
+        idempotentHint: true,
+        openWorldHint: true,
+      },
     },
     safe(async ({ valor, de, para, data }) => {
       const taxa = async (c: string) => (c === "BRL" ? null : await ptax(c, data));
@@ -119,7 +129,12 @@ export function registerBcbTools(server: McpServer): void {
         inicio: isoDate.optional().describe("Range start (YYYY-MM-DD)"),
         fim: isoDate.optional().describe("Range end (YYYY-MM-DD). Defaults to today."),
       },
-      annotations: { readOnlyHint: true, openWorldHint: true },
+      annotations: {
+        readOnlyHint: true,
+        destructiveHint: false,
+        idempotentHint: true,
+        openWorldHint: true,
+      },
     },
     safe(async ({ indicador, codigo, ultimos, inicio, fim }) => {
       if (!indicador && !codigo) throw new Error("Provide `indicador` or `codigo`.");
