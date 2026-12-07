@@ -55,7 +55,12 @@ export function registerBrasilApiTools(server: McpServer): void {
       title: "Consultar CEP",
       description: "Looks up a Brazilian postal code (CEP): street, neighborhood, city, state and coordinates when available.",
       inputSchema: { cep: z.string().describe("CEP with or without hyphen, e.g. 01001-000") },
-      annotations: { readOnlyHint: true, openWorldHint: true },
+      annotations: {
+        readOnlyHint: true,
+        destructiveHint: false,
+        idempotentHint: true,
+        openWorldHint: true,
+      },
     },
     safe(async ({ cep }) => {
       const digits = cep.replace(/\D/g, "");
@@ -83,7 +88,12 @@ export function registerBrasilApiTools(server: McpServer): void {
         "Company registration data from Receita Federal (via BrasilAPI): legal name, status, main activity (CNAE), size and location. " +
         "Validates check digits first, including the new alphanumeric CNPJ. Partner (QSA) personal data is intentionally omitted.",
       inputSchema: { cnpj: z.string().describe("CNPJ with or without punctuation") },
-      annotations: { readOnlyHint: true, openWorldHint: true },
+      annotations: {
+        readOnlyHint: true,
+        destructiveHint: false,
+        idempotentHint: true,
+        openWorldHint: true,
+      },
     },
     safe(async ({ cnpj }) => {
       const c = normalizarCnpj(cnpj);
@@ -113,7 +123,12 @@ export function registerBrasilApiTools(server: McpServer): void {
       title: "Feriados nacionais",
       description: "Brazilian national holidays for a year, including movable ones (Carnival, Good Friday, Corpus Christi).",
       inputSchema: { ano: z.number().int().min(1900).max(2199).describe("Year, e.g. 2027") },
-      annotations: { readOnlyHint: true, openWorldHint: true },
+      annotations: {
+        readOnlyHint: true,
+        destructiveHint: false,
+        idempotentHint: true,
+        openWorldHint: true,
+      },
     },
     safe(async ({ ano }) => {
       const r = await getJson<Feriado[]>(`${BRASIL_API}/feriados/v1/${ano}`, { ttlMs: DAY });

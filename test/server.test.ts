@@ -37,6 +37,20 @@ const boletins = {
 };
 
 describe("mcp-dados-br", () => {
+  it("marks every tool as read-only, non-destructive and idempotent", async () => {
+    const client = await connect();
+    const { tools } = await client.listTools();
+    expect(tools).toHaveLength(6);
+    for (const tool of tools) {
+      expect(tool.annotations, tool.name).toEqual({
+        readOnlyHint: true,
+        destructiveHint: false,
+        idempotentHint: true,
+        openWorldHint: true,
+      });
+    }
+  });
+
   it("lists tools, the indicator resource and the prompt", async () => {
     const client = await connect();
     const { tools } = await client.listTools();
